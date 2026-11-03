@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "Jaro";
+  src: url("Jaro-Regular-VariableFont_opsz.ttf");
+}
+
+body {
+  background-color: #93b7be;
+}
+
+.page-wrapper {
+  margin: 0.5rem;
+  background-color: #f1fffa;
+}
+
+.page-wrapper :not(:first-child) {
+  padding: 0 1rem 1rem 1rem;
+}
+
+header {
+  background-image: url("garden.jpg");
+  background-size: 110%;
+  background-position-x: 60%;
+  background-position-y: 32%;
+  font-family: "Jaro", "Courier New", Courier, monospace;
+  position: relative;
+}
+
+h1 {
+  text-align: center;
+  margin-top: auto;
+  background-image: url("garden.jpg");
+  background-size: 110%;
+  background-position-x: 60%;
+  background-position-y: 25%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 3rem;
+  filter: drop-shadow(3px 4px 0 #db2b39)
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+}
