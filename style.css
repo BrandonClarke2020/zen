@@ -23,6 +23,8 @@ header {
   background-position-y: 32%;
   font-family: "Jaro", "Courier New", Courier, monospace;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 h1 {
@@ -36,6 +38,86 @@ h1 {
   -webkit-background-clip: text;
   color: transparent;
   font-size: 3rem;
-  filter: drop-shadow(3px 4px 0 #db2b39)
-    drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+  filter: drop-shadow(3px 4px 0 #db2b3ab1)
+    drop-shadow(0 0 1rem rgba(255, 255, 255, 0.5));
+}
+
+h2::before {
+  display: block;
+  position: relative;
+  content: "The Beauty of CSS Design";
+  color: hsla(0, 0%, 0%, 100%);
+  padding: 0;
+}
+h2 {
+  padding: 0;
+  display: block;
+  width: fit-content;
+  color: hsla(0, 0%, 0%, 30%);
+  animation: forwards 2s infinite loop;
+  animation-play-state: paused;
+}
+
+h2::after {
+  display: block;
+  position: relative;
+  content: "The Beauty of CSS Design";
+  color: hsla(0, 0%, 0%, 10%);
+  padding: 0;
+  animation: forwards 2s infinite loopAfter;
+  animation-play-state: paused;
+  animation-play-state: inherit;
+}
+
+h2:hover {
+  animation-play-state: running;
+}
+
+@keyframes loop {
+  0% {
+    transform: translateY(0);
+    color: hsla(0, 0%, 0%, 30%);
+  }
+  50% {
+    transform: translateY(33%);
+    color: hsla(0, 0%, 0%, 0%);
+  }
+  90% {
+    color: hsla(0, 0%, 0%, 0%);
+  }
+  100% {
+    transform: translateY(0);
+    color: hsla(0, 0%, 0%, 30%);
+  }
+}
+
+@keyframes loopAfter {
+  0% {
+    transform: translateY(0);
+    color: hsla(0, 0%, 0%, 10%);
+  }
+  30% {
+    transform: translateY(10%);
+  }
+  40% {
+    color: hsla(0, 0%, 0%, 0%);
+  }
+  50% {
+    transform: translateY(-300%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes loopBefore {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(33%);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
