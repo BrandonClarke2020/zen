@@ -5,26 +5,156 @@
 
 body {
   background-color: #93b7be;
+  margin: 25svw;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .page-wrapper {
-  margin: 0.5rem;
+  margin: 0;
   background-color: #f1fffa;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  box-shadow: 0 0 1.5rem #000;
 }
 
 .page-wrapper :not(:first-child) {
   padding: 0 1rem 1rem 1rem;
 }
 
+.intro {
+  grid-column: 1 / 4;
+}
+
+.main {
+  grid-column: 1 / 3;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+}
+.main h3 {
+  position: relative;
+  display: block;
+  width: max-content;
+}
+
+.main h3:hover::after {
+  transform-origin: right;
+  transform: scaleX(1);
+}
+
+.main h3::after {
+  background-color: red;
+  transform: scaleX(0);
+  transform-origin: left;
+  content: "";
+  width: 110%;
+  height: 5px;
+  top: 100%;
+  left: -5%;
+  border-radius: 1rem;
+  display: block;
+  position: absolute;
+  overflow: hidden;
+  transition: 0.5s transform;
+}
+
+.sidebar {
+  height: max-content;
+  position: relative;
+  background-size: strech;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar::after {
+  height: 100%;
+  width: 100%;
+  background-image: url("rose.jpeg");
+  background-position-x: 40%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  display: block;
+  position: absolute;
+  content: "";
+  top: 0;
+  left: -1.5px;
+  z-index: 0;
+  border-radius: inherit;
+  border: 2px solid #000;
+  border-right: none;
+  border-top-left-radius: 2.5rem;
+  border-bottom-left-radius: 2.5rem;
+  transition: 0.25s;
+}
+
+.sidebar:has(h3:hover),
+.sidebar:has(li:hover) {
+  &::after {
+    filter: blur(0.25rem) saturate(120%);
+    box-shadow:
+      0 8px 32px rgba(31, 38, 135, 0.2),
+      inset 0 4px 20px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.sidebar .wrapper:has(h3:hover) > :not(:has(h3:hover)),
+.sidebar .wrapper:has(li:hover) > :not(:has(li:hover)) {
+  filter: blur(0.25rem);
+}
+
+.sidebar > * {
+  position: relative;
+  z-index: 99;
+}
+
+.sidebar h3 {
+  font-size: 1.75rem;
+}
+
+.sidebar h3,
+.sidebar a,
+.sidebar li {
+  color: white;
+  text-shadow: -1px -1px 0px #000;
+  position: relative;
+  transition: 0.25s;
+  &:hover {
+    transform: scale(1.1);
+    &:active {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.sidebar .wrapper {
+  padding: 3.5rem 0.75rem;
+}
+
 header {
   background-image: url("garden.jpg");
   background-size: 110%;
-  background-position-x: 60%;
-  background-position-y: 32%;
+  background-position-x: -5svw;
+  background-position-y: -5svh;
   font-family: "Jaro", "Courier New", Courier, monospace;
   position: relative;
   display: flex;
   flex-direction: column;
+  background-repeat: no-repeat;
+}
+
+header::after {
+  position: absolute;
+  z-index: -2;
+  width: 125svw;
+  height: 100%;
+  content: "";
+  display: block;
+  background-color: #1e1e1e;
+  top: 0;
+  left: -100%;
+  overflow: hidden;
+  box-shadow: 0px 2px 1.5rem black;
+  border-bottom: 2.5px solid mediumseagreen;
 }
 
 h1 {
@@ -32,8 +162,9 @@ h1 {
   margin-top: auto;
   background-image: url("garden.jpg");
   background-size: 110%;
-  background-position-x: 60%;
-  background-position-y: 25%;
+
+  background-position-x: -5svw;
+  background-position-y: -5svh;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -42,82 +173,47 @@ h1 {
     drop-shadow(0 0 1rem rgba(255, 255, 255, 0.5));
 }
 
-h2::before {
-  display: block;
-  position: relative;
-  content: "The Beauty of CSS Design";
-  color: hsla(0, 0%, 0%, 100%);
-  padding: 0;
-}
 h2 {
   padding: 0;
   display: block;
   width: fit-content;
-  color: hsla(0, 0%, 0%, 30%);
+
   animation: forwards 2s infinite loop;
   animation-play-state: paused;
-}
-
-h2::after {
-  display: block;
-  position: relative;
-  content: "The Beauty of CSS Design";
-  color: hsla(0, 0%, 0%, 10%);
-  padding: 0;
-  animation: forwards 2s infinite loopAfter;
-  animation-play-state: paused;
-  animation-play-state: inherit;
 }
 
 h2:hover {
   animation-play-state: running;
 }
 
-@keyframes loop {
-  0% {
-    transform: translateY(0);
-    color: hsla(0, 0%, 0%, 30%);
-  }
-  50% {
-    transform: translateY(33%);
-    color: hsla(0, 0%, 0%, 0%);
-  }
-  90% {
-    color: hsla(0, 0%, 0%, 0%);
-  }
-  100% {
-    transform: translateY(0);
-    color: hsla(0, 0%, 0%, 30%);
+.page-wrapper .supporting > footer {
+  /* I'm actually so glad I learned how specificity is scored, because normally I'd go crazy trying to figure out
+  why I can't override the global padding set on line 21
+  */
+  padding: 1rem;
+  display: flex;
+  background-color: #1e1e1e;
+  width: 90%;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 5rem;
+
+  & > a {
+    color: #f1fffa;
+    padding: 0;
+    transition: 0.35s;
+
+    &:hover {
+      transform: scale(1.5);
+      &:active {
+        transform: scale(1.3);
+      }
+    }
   }
 }
 
-@keyframes loopAfter {
-  0% {
-    transform: translateY(0);
-    color: hsla(0, 0%, 0%, 10%);
-  }
-  30% {
-    transform: translateY(10%);
-  }
-  40% {
-    color: hsla(0, 0%, 0%, 0%);
-  }
-  50% {
-    transform: translateY(-300%);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes loopBefore {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(33%);
-  }
-  100% {
-    transform: translateY(0);
+@media screen and (max-width: 800px) {
+  body {
+    margin: 0;
   }
 }
